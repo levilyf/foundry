@@ -13,7 +13,7 @@ Before changing anything, read:
 3. `docs/01-REFERENCE-ARCHITECTURE.md`
 4. `docs/02-SHARED-INFRASTRUCTURE.md`
 5. `docs/04-SECURITY-PRIVACY.md`
-6. The selected product's `AGENT.md`, `PRD.md`, `ARCHITECTURE.md`, `API.md`, `BUILD-PLAN.md`, and `TEST-PLAN.md`
+6. The selected product's `AGENT.md`, `PRD.md`, `RESEARCH.md`, `IMPLEMENTATION-HANDOFF.md`, `ARCHITECTURE.md`, `API.md`, `BUILD-PLAN.md`, and `TEST-PLAN.md`
 7. Any linked research note or ADR named by those documents.
 
 Do not read every product's entire documentation for a narrowly scoped task. Read the selected product plus only the cross-product documents relevant to the task.
@@ -156,7 +156,7 @@ Use current supported versions. If exact versions cannot be verified, inspect th
 - Use Durable Objects only when coordination, strongly consistent per-entity state, WebSockets or serialized state is required.
 - Keep secrets in environment bindings, not source or `wrangler.toml`.
 - Configure spending limits, quotas and abuse controls before enabling expensive operations.
-- Re-check live Cloudflare limits/pricing before launch and after relevant platform changes. The dated platform baseline in `docs/09-CLOUDFLARE-PLATFORM-BASELINE-2026-12.md` is a snapshot, not a promise of current limits.
+- Re-check live Cloudflare limits/pricing before launch and after relevant platform changes. The dated platform baseline in `docs/09-CLOUDFLARE-PLATFORM-BASELINE-2026-12-15.md` is a snapshot, not a promise of current limits.
 
 ## 9. Product quality and accessibility
 
