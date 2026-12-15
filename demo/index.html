@@ -6,7 +6,10 @@
 <meta name="theme-color" content="#14131c">
 <title>QRStudio — Soft Glass Demo</title>
 <style>
-:root{box-sizing:border-box;--bg:#14131c;--fg:#f2f2f5;--mut:#a5a5ad;--purple:#6c5ce7}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eceaf6;--fg:#1c1c1e;--mut:#5e5e63;--purple:#6c5ce7}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14131c;--fg:#f2f2f5;--mut:#a5a5ad}}
+:root[data-theme="light"]{--bg:#eceaf6;--fg:#1c1c1e;--mut:#5e5e63}
+:root[data-theme="dark"]{--bg:#14131c;--fg:#f2f2f5;--mut:#a5a5ad}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:28px 16px 40px}
 h1{font-size:24px;font-weight:600;margin:0 0 4px;text-align:center;letter-spacing:-.5px}
@@ -14,7 +17,7 @@ h1{font-size:24px;font-weight:600;margin:0 0 4px;text-align:center;letter-spacin
 .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start}
 .col{text-align:center}
 .cap{font-size:13px;color:var(--mut);margin:12px 0 0}
-.ph{position:relative;width:290px;height:560px;margin:0 auto;border-radius:36px;overflow:hidden;border:6px solid #29282e;background:#f4f2fb;text-align:left;box-shadow:0 16px 42px #0005}
+.ph{position:relative;width:290px;height:560px;margin:0 auto;border-radius:36px;overflow:hidden;border:6px solid #1c1c1e;background:#f4f2fb;text-align:left}
 .bl1{position:absolute;width:200px;height:200px;border-radius:50%;background:#d9d2ff;top:-60px;right:-60px}
 .bl2{position:absolute;width:170px;height:170px;border-radius:50%;background:#c9f2ec;top:280px;left:-70px}
 .sc{position:absolute;inset:0;padding:24px 16px 0;overflow:hidden;color:#1c1c1e}
@@ -54,7 +57,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #6c5ce7;outline-offse
 .listview{padding-top:2px}
 .rowitem{display:flex;align-items:center;gap:9px;padding:10px;border-radius:14px;background:#ffffffd9;margin-bottom:8px;color:#1c1c1e}
 .rowitem strong{font-size:12px;display:block}.rowitem small{font-size:10px;color:#666;display:block}
-.rowitem button{margin-left:auto;border:0;background:#eeeaff;color:#5948d2;border-radius:8px;padding:6px 8px;font-size:10px}
+.rowitem button{margin-left:auto;border:0;background:#eeeaff;color:#5948d2;border-radius:8px;padding:6px 8px;font-size:10px;cursor:pointer}.rowitem button.delete{margin-left:4px;background:#fce8ec;color:#a32d45}
 .metric{background:#ffffffdb;border-radius:16px;padding:12px;margin-bottom:9px;color:#1c1c1e}
 .metric strong{font-size:22px;display:block}.metric small{color:#666;font-size:11px}
 .toggleline{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#ffffffdb;border-radius:14px;margin-bottom:8px;color:#1c1c1e;font-size:12px}
@@ -168,13 +171,14 @@ const vals=[40,62,48,80,66,92,74];let toastTimer;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 function persist(){try{localStorage.setItem('qrstudio-demo-codes',JSON.stringify(codes))}catch(e){}}
 function mini(){return '<i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i><i></i><i></i>'}
+function loadCode(x){$('codeName').value=x.name;$('destination').value=x.url;$('go').textContent='Update QR code';$('go').dataset.edit=x.id;selectedColor=x.color||'#1c1c1e';document.querySelectorAll('#sw .sw').forEach(el=>el.classList.toggle('sel',el.style.background===selectedColor));cells.forEach(d=>{if(d.dataset.on==='1')d.style.background=selectedColor});toast('Loaded '+x.name+' in the creator')}
 function renderRows(){
 list.innerHTML='';$('allCodes').innerHTML='';
 codes.forEach((x,i)=>{
 const row=document.createElement('button');row.className='it';row.innerHTML='<span class="mq">'+mini()+'</span><span class="tx"><p></p><small></small></span><span class="n"></span>';
-row.querySelector('p').textContent=x.name;row.querySelector('small').textContent=x.url;row.querySelector('.n').textContent=x.scans;row.onclick=()=>{ $('codeName').value=x.name;$('destination').value=x.url;$('go').textContent='Update QR code';$('go').dataset.edit=x.id;toast('Loaded '+x.name+' in the creator')};list.appendChild(row);
-const all=document.createElement('div');all.className='rowitem';all.innerHTML='<span class="mq">'+mini()+'</span><div style="min-width:0;flex:1"><strong></strong><small></small></div><button type="button">Edit</button>';
-all.querySelector('strong').textContent=x.name;all.querySelector('small').textContent=x.url;all.querySelector('button').onclick=()=>{ $('codeName').value=x.name;$('destination').value=x.url;$('go').textContent='Update QR code';$('go').dataset.edit=x.id;toast('Edit details in the creator')};$('allCodes').appendChild(all);
+row.querySelector('p').textContent=x.name;row.querySelector('small').textContent=x.url;row.querySelector('.n').textContent=x.scans;row.onclick=()=>loadCode(x);list.appendChild(row);
+const all=document.createElement('div');all.className='rowitem';all.innerHTML='<span class="mq">'+mini()+'</span><div style="min-width:0;flex:1"><strong></strong><small></small></div><button type="button" class="edit">Edit</button><button type="button" class="delete">Delete</button>';
+all.querySelector('strong').textContent=x.name;all.querySelector('small').textContent=x.url;all.querySelector('.edit').onclick=()=>loadCode(x);all.querySelector('.delete').onclick=()=>{codes=codes.filter(c=>c.id!==x.id);persist();renderRows();run();toast('QR code deleted')};$('allCodes').appendChild(all);
 });
 if(!codes.length){list.innerHTML='<div class="metric"><small>No codes yet. Create your first one →</small></div>';$('allCodes').innerHTML='<div class="metric"><small>Your QR library is empty.</small></div>'}
 }
@@ -184,7 +188,7 @@ const rows=list.querySelectorAll('.it');rows.forEach(x=>x.classList.remove('in')
 $('cnt').textContent='0';
 setTimeout(()=>{for(let i=0;i<bs.length;i++)setTimeout(()=>{bs[i].style.height=vals[i]+'%'},i*60)},100);
 setTimeout(()=>rows.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),i*90)),350);
-const total=codes.reduce((a,x)=>a+(Number(x.scans)||0),0);const display=Math.max(1284,total);
+const total=codes.reduce((a,x)=>a+(Number(x.scans)||0),0);const display=total;
 let start=null;function step(t){if(!start)start=t;const p=Math.min((t-start)/900,1),e=1-Math.pow(1-p,3);$('cnt').textContent=Math.round(display*e).toLocaleString();if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step);
 }
 function switchTab(tab){
@@ -198,14 +202,14 @@ if(tab==='codes')renderRows();
 vals.forEach(()=>{const d=document.createElement('div');d.className='bar';bars.appendChild(d)});
 renderRows();run();
 document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('fab').onclick=()=>{$('codeName').value='New QR code';$('destination').value='https://';$('go').textContent='Generate QR code';delete $('go').dataset.edit;toast('Ready to create a QR code')};
+$('fab').onclick=()=>{$('codeName').value='New QR code';$('destination').value='https://';$('go').textContent='Generate QR code';delete $('go').dataset.edit;selectedColor='#1c1c1e';document.querySelectorAll('#sw .sw').forEach((el,i)=>el.classList.toggle('sel',i===0));cells.forEach(d=>{if(d.dataset.on==='1')d.style.background=selectedColor});toast('Ready to create a QR code')};
 $('seeAll').onclick=()=>switchTab('codes');$('createFromCodes').onclick=()=>$('fab').click();
 $('newTop')?.addEventListener('click',()=>$('fab').click());
 $('notifyToggle').onclick=()=>{$('notifyToggle').textContent=$('notifyToggle').textContent==='On'?'Off':'On'};
 $('reportToggle').onclick=()=>{$('reportToggle').textContent=$('reportToggle').textContent==='On'?'Off':'On'};
 $('resetDemo').onclick=()=>{codes=seed.slice();persist();renderRows();run();toast('Demo data reset')};
 const N=11,cells=[];function pattern(r,c){function finder(a,b){return r>=a&&r<a+3&&c>=b&&c<b+3}if(finder(0,0)||finder(0,8)||finder(8,0)){const rr=r>=8?r-8:r,cc=c>=8?c-8:c;return !(rr===1&&cc===1)}return (r*7+c*13+r*c)%3===0}
-for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.className='q';d.style.paddingBottom='100%';d.dataset.on=pattern(r,c)?'1':'0';d.dataset.i=r+c;qr.appendChild(d);cells.push(d)}
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.className='q';d.style.paddingBottom='100%';d.dataset.on=pattern(r,c)?'1':'0';d.dataset.i=cells.length;qr.appendChild(d);cells.push(d)}
 function play(){cells.forEach(d=>{d.classList.remove('on');d.style.background='transparent'});cells.forEach(d=>setTimeout(()=>{if(d.dataset.on==='1'){d.style.background=selectedColor;d.classList.add('on')}},40+Number(d.dataset.i)*28))}
 document.querySelectorAll('#sw .sw').forEach(el=>el.onclick=()=>{document.querySelectorAll('#sw .sw').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');selectedColor=el.style.background;cells.forEach(d=>{if(d.dataset.on==='1')d.style.background=selectedColor})});
 $('go').onclick=()=>{
