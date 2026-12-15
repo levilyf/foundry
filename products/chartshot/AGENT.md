@@ -1,0 +1,2 @@
+# ChartShot — Agent instructions
+Read root AGENT.md first. Build a reliable chart-to-image API with strict config validation, deterministic output, API keys and quotas. Keep rendering behind an adapter, sanitize SVG and set bounded timeouts/resource limits.
