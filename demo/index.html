@@ -214,7 +214,7 @@ if(!name){toast('Give your QR code a name first');return}
 if(!/^https?:\/\//i.test(url)){toast('Enter a destination starting with https://');$('destination').focus();return}
 const edit=Number($('go').dataset.edit),existing=codes.find(x=>x.id===edit);
 if(existing){existing.name=name;existing.url=url;existing.color=selectedColor;$('go').textContent='Generate QR code';delete $('go').dataset.edit;toast('QR code updated')}
-else{codes.unshift({id:nextId++,name:(name==='New QR code'||!name?new URL(url).hostname.replace(/^www\\./,''):name),url,scans:0,color:selectedColor,status:'Active'});toast('QR code saved to your demo library')}
+else{codes.unshift({id:nextId++,name:(name==='New QR code'||!name?new URL(url).hostname.replace(/^www\./,''):name),url,scans:0,color:selectedColor,status:'Active'});toast('QR code saved to your demo library')}
 persist();renderRows();switchTab('home');run();const s=$('sheet');s.classList.add('out');play();setTimeout(()=>s.classList.remove('out'),1000);
 };
 play();
