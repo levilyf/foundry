@@ -1,7 +1,8 @@
 # QRStudio — Product Requirements Document
 
 **Status:** Discovery/MVP specification. The customer segment and willingness to pay remain unvalidated.  
-**Research:** See [RESEARCH.md](RESEARCH.md) for dated competitor evidence, risks and validation plan.
+**Research:** [RESEARCH.md](RESEARCH.md) for dated competitor evidence, risks and validation plan.  
+**Implementation contract:** [IMPLEMENTATION-HANDOFF.md](IMPLEMENTATION-HANDOFF.md).
 
 ## 1. Product definition
 
