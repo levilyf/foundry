@@ -19,7 +19,7 @@ Foundry is an independent software venture studio: one engineering foundation, m
 - Choose a product and read its `AGENT.md`, `PRD.md`, `RESEARCH.md` and `IMPLEMENTATION-HANDOFF.md`.
 
 ## Product research and implementation contracts
-- [QRStudio](products/qrstudio/RESEARCH.md) · [Implementation handoff](products/qrstudio/PRD.md)
+- [QRStudio](products/qrstudio/RESEARCH.md) · [Implementation handoff](products/qrstudio/IMPLEMENTATION-HANDOFF.md)
 - [Shotify](products/shotify/RESEARCH.md) · [Implementation handoff](products/shotify/IMPLEMENTATION-HANDOFF.md)
 - [ChartShot](products/chartshot/RESEARCH.md) · [Implementation handoff](products/chartshot/IMPLEMENTATION-HANDOFF.md)
 - [MiniPage](products/minipage/RESEARCH.md) · [Implementation handoff](products/minipage/IMPLEMENTATION-HANDOFF.md)
