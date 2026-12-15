@@ -1,0 +1,2 @@
+# Shotify — API sketch
+The MVP may require no backend API. If cloud projects are validated: POST /api/projects; GET /api/projects; PATCH /api/projects/:id; DELETE /api/projects/:id. Server routes must enforce ownership and validate project settings. Document limits before exposing an API.
