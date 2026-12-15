@@ -1,0 +1,2 @@
+# MiniPage — Agent instructions
+Read root AGENT.md first. Build a fast, mobile-first link page with a simple editor. Treat public pages as untrusted user-generated content: validate URLs, provide reporting and enforce abuse controls.
