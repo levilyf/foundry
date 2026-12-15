@@ -1,0 +1,2 @@
+# Shotify — Agent instructions
+Read the root AGENT.md first. Build a focused, mobile-first screenshot beautifier for developers, makers and marketers. Keep the MVP local-first where practical; do not upload screenshots without clear user consent. Implement only the agreed scope, test export quality and large-image behavior, and report actual checks.
