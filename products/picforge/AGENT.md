@@ -1,0 +1,2 @@
+# PicForge — Agent instructions
+Read root AGENT.md first. Build an image-generation workspace around a provider adapter. Keep provider credentials server-side, track actual variable costs, enforce quotas, follow provider terms and implement moderation before public access.
