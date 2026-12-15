@@ -13,12 +13,15 @@ Before changing anything, read:
 3. `docs/01-REFERENCE-ARCHITECTURE.md`
 4. `docs/02-SHARED-INFRASTRUCTURE.md`
 5. `docs/04-SECURITY-PRIVACY.md`
-6. The selected product's `AGENT.md`, `PRD.md`, `RESEARCH.md`, `IMPLEMENTATION-HANDOFF.md`, `ARCHITECTURE.md`, `API.md`, `BUILD-PLAN.md`, and `TEST-PLAN.md`
-7. Any linked research note or ADR named by those documents.
+6. The selected product's `AGENT.md`, `PRD.md`, `RESEARCH.md`, and `IMPLEMENTATION-HANDOFF.md`
+7. The selected product's `ARCHITECTURE.md`, `API.md`, `BUILD-PLAN.md`, and `TEST-PLAN.md` as supporting material
+8. Any linked research note or ADR named by those documents.
 
 Do not read every product's entire documentation for a narrowly scoped task. Read the selected product plus only the cross-product documents relevant to the task.
 
 If a required file is absent, stop and report the missing path. Do not fabricate its contents.
+
+**Normative product contract:** The selected product's `IMPLEMENTATION-HANDOFF.md` is the consolidated implementation contract for the current research pass. Its schemas, API examples, security invariants, UI states, build order and acceptance tests are normative unless the founder explicitly changes them. The older `ARCHITECTURE.md`, `API.md`, `BUILD-PLAN.md` and `TEST-PLAN.md` are supporting documents; if they conflict with the handoff, report the conflict and follow the handoff until the docs are reconciled.
 
 ## 1. Source-of-truth hierarchy
 
