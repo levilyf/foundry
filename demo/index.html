@@ -144,13 +144,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #6c5ce7;outline-offse
 <div class="note" id="creatorNote">Preview pattern · not a scannable QR yet</div>
 <div class="sheet" id="sheet">
 <div class="grab"></div>
-<p class="lbl">Name</p><input class="inp" id="codeName" value="Cafe menu" maxlength="32" aria-label="Code name">
-<p class="lbl">Destination</p><input class="inp" id="destination" value="https://animiso.fun/menu" inputmode="url" aria-label="Destination URL">
+<input type="hidden" id="codeName" value="Cafe menu">
+<p class="lbl">Destination</p><input class="inp" id="destination" value="https://animiso.fun" inputmode="url" aria-label="Destination URL">
 <p class="lbl">Colour</p>
 <div class="row" id="sw">
 <button class="sw sel" aria-label="Black" style="background:#1c1c1e"></button><button class="sw" aria-label="Purple" style="background:#6c5ce7"></button><button class="sw" aria-label="Pink" style="background:#e84393"></button><button class="sw" aria-label="Green" style="background:#00b894"></button>
 </div>
-<button class="btn" id="go">Save QR code</button>
+<button class="btn" id="go">Generate QR code</button>
 </div>
 </div>
 <p class="cap">Creator. Add a code to your dashboard.</p>
@@ -198,7 +198,7 @@ if(tab==='codes')renderRows();
 vals.forEach(()=>{const d=document.createElement('div');d.className='bar';bars.appendChild(d)});
 renderRows();run();
 document.querySelectorAll('.nb').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('fab').onclick=()=>{$('codeName').value='New QR code';$('destination').value='https://';$('go').textContent='Save QR code';delete $('go').dataset.edit;toast('Ready to create a QR code')};
+$('fab').onclick=()=>{$('codeName').value='New QR code';$('destination').value='https://';$('go').textContent='Generate QR code';delete $('go').dataset.edit;toast('Ready to create a QR code')};
 $('seeAll').onclick=()=>switchTab('codes');$('createFromCodes').onclick=()=>$('fab').click();
 $('newTop')?.addEventListener('click',()=>$('fab').click());
 $('notifyToggle').onclick=()=>{$('notifyToggle').textContent=$('notifyToggle').textContent==='On'?'Off':'On'};
@@ -213,8 +213,8 @@ const name=$('codeName').value.trim(),url=$('destination').value.trim();
 if(!name){toast('Give your QR code a name first');return}
 if(!/^https?:\/\//i.test(url)){toast('Enter a destination starting with https://');$('destination').focus();return}
 const edit=Number($('go').dataset.edit),existing=codes.find(x=>x.id===edit);
-if(existing){existing.name=name;existing.url=url;existing.color=selectedColor;$('go').textContent='Save QR code';delete $('go').dataset.edit;toast('QR code updated')}
-else{codes.unshift({id:nextId++,name,url,scans:0,color:selectedColor,status:'Active'});toast('QR code saved to your demo library')}
+if(existing){existing.name=name;existing.url=url;existing.color=selectedColor;$('go').textContent='Generate QR code';delete $('go').dataset.edit;toast('QR code updated')}
+else{codes.unshift({id:nextId++,name:(name==='New QR code'||!name?new URL(url).hostname.replace(/^www\\./,''):name),url,scans:0,color:selectedColor,status:'Active'});toast('QR code saved to your demo library')}
 persist();renderRows();switchTab('home');run();const s=$('sheet');s.classList.add('out');play();setTimeout(()=>s.classList.remove('out'),1000);
 };
 play();
